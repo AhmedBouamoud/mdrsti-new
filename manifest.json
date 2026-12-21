@@ -1,19 +1,16 @@
 {
-  "name": "مركز مشاريع أحمد بوعمود",
-  "short_name": "مركز المشاريع",
-  "description": "مظلّة المشاريع التعليمية والرقمية للأستاذ أحمد بوعمود.",
+  "name": "اجتماعيات مع أحمد بوعمود",
+  "short_name": "اجتماعيات",
+  "description": "دروس الاجتماعيات والمراجعة للامتحان حسب المستوى.",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#0f2438",
-  "theme_color": "#0f2438",
+  "background_color": "#0b2242",
+  "theme_color": "#0b2242",
   "icons": [
-    {
-      "src": "./assets/icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    }
+    { "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./assets/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "./assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }
