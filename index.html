@@ -1,330 +1,120 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#0b1324">
-  <meta name="description" content="لوحة موحدة لتنظيم مواقع ومستودعات ومشاريع الأستاذ أحمد بوعمود">
-  <link rel="manifest" href="./manifest.json">
-  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
-  <title>مركز مشاريع أحمد بوعمود</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <style>
-    :root{
-      --bg:#07101f;--panel:#0d192d;--panel2:#12213a;--line:#213653;
-      --text:#eef4ff;--muted:#9fb0c8;--accent:#f5a524;--accent2:#ffd166;
-      --green:#31c48d;--blue:#60a5fa;--purple:#a78bfa;--red:#fb7185;
-      --radius:22px;--shadow:0 18px 50px rgba(0,0,0,.28)
-    }
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;font-family:"Cairo",system-ui,sans-serif;background:
-      radial-gradient(circle at 80% -10%,rgba(245,165,36,.15),transparent 32%),
-      radial-gradient(circle at 0 20%,rgba(96,165,250,.10),transparent 30%),var(--bg);
-      color:var(--text);min-height:100vh}
-    button,input,select,textarea{font:inherit}
-    a{color:inherit}
-    .shell{width:min(1220px,calc(100% - 28px));margin:auto;padding:24px 0 90px}
-    .topbar{position:sticky;top:10px;z-index:30;display:flex;align-items:center;justify-content:space-between;
-      gap:16px;padding:13px 16px;background:rgba(10,21,39,.88);border:1px solid rgba(255,255,255,.08);
-      backdrop-filter:blur(16px);border-radius:18px;box-shadow:var(--shadow)}
-    .brand{display:flex;align-items:center;gap:12px;min-width:0}
-    .logo{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:
-      linear-gradient(135deg,var(--accent),#e77d16);font-weight:900;font-size:19px;color:#1b1306;
-      box-shadow:0 8px 26px rgba(245,165,36,.28);flex:0 0 auto}
-    .brand h1{font-size:17px;margin:0;white-space:nowrap}
-    .brand p{font-size:11px;color:var(--muted);margin:2px 0 0}
-    .top-actions{display:flex;gap:8px}
-    .icon-btn,.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);cursor:pointer;
-      border-radius:13px;padding:10px 13px;display:inline-flex;align-items:center;justify-content:center;gap:7px;
-      transition:.2s}
-    .icon-btn:hover,.btn:hover{transform:translateY(-1px);border-color:#446286}
-    .btn.primary{background:linear-gradient(135deg,var(--accent),#e68417);color:#1b1306;border:none;font-weight:900}
-    .hero{padding:58px 8px 28px;display:grid;grid-template-columns:1.35fr .65fr;gap:22px;align-items:center}
-    .eyebrow{display:inline-flex;gap:8px;align-items:center;padding:7px 12px;border:1px solid rgba(245,165,36,.28);
-      border-radius:999px;background:rgba(245,165,36,.08);color:var(--accent2);font-size:12px;font-weight:800}
-    .hero h2{font-size:clamp(30px,5vw,58px);line-height:1.18;margin:17px 0 13px;letter-spacing:-1.5px}
-    .hero h2 span{color:var(--accent)}
-    .hero p{max-width:720px;color:var(--muted);font-size:15px;line-height:2;margin:0}
-    .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:23px}
-    .hero-card{background:linear-gradient(155deg,rgba(18,33,58,.96),rgba(11,25,45,.86));border:1px solid var(--line);
-      border-radius:28px;padding:20px;box-shadow:var(--shadow);min-height:230px;display:flex;flex-direction:column;justify-content:space-between}
-    .hero-card .big{font-size:60px;font-weight:900;color:var(--accent);line-height:1}
-    .hero-card .mini{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
-    .mini div{padding:11px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.025)}
-    .mini strong{display:block;font-size:19px}.mini span{font-size:10px;color:var(--muted)}
-    .section{margin-top:25px}
-    .section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:14px}
-    .section-head h3{font-size:21px;margin:0}.section-head p{font-size:12px;color:var(--muted);margin:4px 0 0}
-    .domains{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-    .domain-card{position:relative;overflow:hidden;padding:19px;border-radius:20px;background:var(--panel);
-      border:1px solid var(--line);text-decoration:none;transition:.2s;min-height:150px}
-    .domain-card:hover{transform:translateY(-3px);border-color:#4b6588}
-    .domain-icon{width:45px;height:45px;border-radius:14px;display:grid;place-items:center;background:rgba(245,165,36,.13);
-      color:var(--accent);font-size:21px;font-weight:900}
-    .domain-card h4{margin:15px 0 2px;font-size:15px}.domain-card .domain-name{color:var(--accent2);font-size:12px}
-    .domain-card p{font-size:11px;line-height:1.8;color:var(--muted);margin:8px 0 0}
-    .domain-arrow{position:absolute;left:17px;top:17px;color:var(--muted)}
-    .toolbar{display:grid;grid-template-columns:1fr auto;gap:12px;margin:26px 0 13px}
-    .searchbox{position:relative}.searchbox input{width:100%;background:var(--panel);border:1px solid var(--line);
-      color:var(--text);border-radius:16px;padding:14px 45px 14px 15px;outline:none}
-    .searchbox input:focus{border-color:#57769e;box-shadow:0 0 0 4px rgba(96,165,250,.08)}
-    .searchbox span{position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--muted)}
-    .filters{display:flex;gap:8px;overflow:auto;padding:1px 0 8px;scrollbar-width:none}
-    .filter{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--muted);
-      padding:9px 13px;border-radius:999px;cursor:pointer}
-    .filter.active{background:var(--accent);color:#241708;border-color:var(--accent);font-weight:900}
-    .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-    .project{background:linear-gradient(160deg,var(--panel),#0a172a);border:1px solid var(--line);border-radius:20px;
-      padding:17px;display:flex;flex-direction:column;min-height:245px;transition:.2s;position:relative}
-    .project:hover{transform:translateY(-2px);border-color:#405c80}
-    .project.featured::before{content:"مميز";position:absolute;left:14px;top:14px;font-size:9px;padding:4px 8px;
-      background:rgba(245,165,36,.12);border:1px solid rgba(245,165,36,.25);color:var(--accent2);border-radius:999px}
-    .project-top{display:flex;align-items:center;gap:11px;padding-left:48px}
-    .project-icon{width:43px;height:43px;border-radius:14px;display:grid;place-items:center;background:var(--panel2);
-      border:1px solid var(--line);font-size:20px;flex:0 0 auto}
-    .project h4{margin:0;font-size:14px;line-height:1.5}.meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:5px}
-    .pill{font-size:9px;padding:4px 7px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
-    .pill.live{color:var(--green);border-color:rgba(49,196,141,.25);background:rgba(49,196,141,.06)}
-    .pill.development{color:var(--blue);border-color:rgba(96,165,250,.25);background:rgba(96,165,250,.06)}
-    .pill.prototype,.pill.planning{color:var(--purple);border-color:rgba(167,139,250,.25);background:rgba(167,139,250,.06)}
-    .pill.archive{color:#94a3b8}
-    .description{color:var(--muted);font-size:11px;line-height:1.9;margin:14px 0;flex:1}
-    .tags{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:13px}.tag{font-size:9px;color:#b8c5d8;background:rgba(255,255,255,.035);padding:4px 7px;border-radius:8px}
-    .card-actions{display:flex;gap:7px;border-top:1px solid rgba(255,255,255,.06);padding-top:12px}
-    .card-actions a,.card-actions button{flex:1;text-decoration:none;border:1px solid var(--line);background:var(--panel2);
-      color:var(--text);padding:8px 7px;border-radius:11px;font-size:10px;cursor:pointer;text-align:center}
-    .card-actions .open{background:rgba(245,165,36,.1);border-color:rgba(245,165,36,.28);color:var(--accent2)}
-    .disabled{opacity:.35;pointer-events:none}
-    .fav{position:absolute;left:14px;bottom:14px;width:32px!important;min-width:32px;flex:0!important}
-    .fav.on{color:var(--accent);border-color:rgba(245,165,36,.4)}
-    .empty{grid-column:1/-1;text-align:center;padding:50px;background:var(--panel);border:1px dashed var(--line);border-radius:20px;color:var(--muted)}
-    .footer{margin-top:36px;padding:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:11px}
-    dialog{border:none;padding:0;background:transparent;color:var(--text);width:min(560px,calc(100% - 24px))}
-    dialog::backdrop{background:rgba(2,8,18,.78);backdrop-filter:blur(5px)}
-    .modal{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:var(--shadow)}
-    .modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
-    .modal h3{margin:0}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-    label{font-size:11px;color:var(--muted)}label span{display:block;margin-bottom:5px}
-    input,select,textarea{width:100%;border:1px solid var(--line);background:#091629;color:var(--text);border-radius:12px;padding:11px;outline:none}
-    textarea{min-height:90px;resize:vertical}.wide{grid-column:1/-1}
-    .modal-actions{display:flex;gap:8px;justify-content:flex-start;margin-top:15px}
-    .toast{position:fixed;left:50%;bottom:25px;transform:translate(-50%,20px);opacity:0;pointer-events:none;
-      background:#15243b;border:1px solid #304764;color:var(--text);padding:10px 16px;border-radius:12px;font-size:12px;
-      transition:.25s;z-index:100}
-    .toast.show{opacity:1;transform:translate(-50%,0)}
-    @media(max-width:900px){.hero{grid-template-columns:1fr}.hero-card{min-height:180px}.projects{grid-template-columns:repeat(2,1fr)}}
-    @media(max-width:660px){
-      .shell{width:min(100% - 18px,1220px);padding-top:9px}.topbar{top:6px}.brand p{display:none}.brand h1{font-size:13px}
-      .logo{width:42px;height:42px}.top-actions .label{display:none}.hero{padding:36px 3px 18px}.hero h2{font-size:34px}
-      .domains,.projects{grid-template-columns:1fr}.toolbar{grid-template-columns:1fr}.section-head{align-items:start}
-      .form-grid{grid-template-columns:1fr}.wide{grid-column:auto}.footer{flex-direction:column}.project{min-height:225px}
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اجتماعيات مع أحمد بوعمود</title>
+<meta name="description" content="دروس الاجتماعيات والمراجعة للامتحان: اختر مستواك وابدأ.">
+<meta name="theme-color" content="#0b2242">
+<meta property="og:title" content="اجتماعيات مع أحمد بوعمود">
+<meta property="og:description" content="دروس الاجتماعيات والمراجعة للامتحان: اختر مستواك وابدأ.">
+<meta property="og:image" content="https://hanane.today/assets/icon-512.png">
+<meta property="og:url" content="https://hanane.today/">
+<link rel="canonical" href="https://hanane.today/">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./assets/favicon-32.png">
+<link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+<link rel="preload" href="./assets/cairo-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Cairo;font-weight:200 1000;font-display:swap;src:url(./assets/cairo-arabic-wght-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Cairo;font-weight:200 1000;font-display:swap;src:url(./assets/cairo-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+:root{--navy:#0b2242;--gold:#c9a24a;--ink:#14243a;--mute:#4d5c70}
+.l-1ac{--c:#1f6fa8;--t:#e3eff7}.l-2ac{--c:#2f7a4d;--t:#e3f1e8}.l-3ac{--c:#c2570a;--t:#fcebdc}.l-tc{--c:#6a4a9c;--t:#eee8f6}.l-1bac{--c:#a63a34;--t:#f8e6e4}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:400 17px/1.7 Cairo,Tahoma,sans-serif;color:var(--ink);background:#fff}
+a{color:inherit;text-decoration:none}ul{list-style:none;margin:0;padding:0}h1,h2,h3,p{margin:0}
+.in{width:min(1040px,100% - 32px);margin-inline:auto}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header .in{display:flex;align-items:center;gap:12px;padding:10px 0;font-weight:700;color:var(--navy)}
+header img{width:46px;height:46px}
+.hero{background:var(--navy) url(./assets/contours.svg) center/cover;color:#fff;padding-top:44px}
+h1{font-size:clamp(34px,8vw,58px);font-weight:800;line-height:1.25}
+.hero p{font-size:18px;color:#dfe6ef;margin-top:8px;max-width:32em}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:36px;align-items:end}
+.tabs a{background:var(--c);color:#fff;border-radius:12px 12px 0 0;text-align:center;padding:10px 2px 12px;min-height:78px;line-height:1.3}
+.tabs b{display:block;font-size:26px;font-weight:800;white-space:nowrap}.tabs span{font-size:14px}
+.js .tabs a[aria-selected=true]{background:var(--t);color:var(--c);padding-top:24px}
+.lvl{background:var(--t);padding:28px 0 40px}.js .lvl:not(.on){display:none}
+.go{display:block;background:var(--c);color:#fff;border-radius:16px;padding:24px 22px}
+h2{font-size:clamp(25px,5vw,34px);font-weight:800;line-height:1.35}
+.btn{display:inline-block;margin-top:18px;background:#fff;color:var(--c);font-weight:700;border-radius:10px;padding:9px 26px}
+.grps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px 40px;margin-top:30px}
+h3{font-size:21px;font-weight:800;color:var(--c)}
+li a{display:block;padding:13px 0;border-top:1px solid #14243a26}
+li b{display:block;font-size:18px;font-weight:700;line-height:1.5}li span{color:var(--mute);font-size:16px;line-height:1.6;display:block}
+li a:hover b{text-decoration:underline;text-underline-offset:5px}
+.grp ul,.sk ul{margin-top:8px}
+.sk{padding:44px 0}.sk h2{color:var(--navy);font-size:27px}
+.sk ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:0 36px}
+.more{background:var(--gold);color:var(--navy)}
+.more .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 40px;padding:14px 0}
+.more a{padding:16px 0}.more b{display:block;font-size:20px;font-weight:800}.more a:hover b{text-decoration:underline;text-underline-offset:5px}
+footer{background:var(--navy);color:#dfe6ef;font-size:15px;padding:26px 0 34px;text-align:center}
+#old{font:inherit;margin-top:14px;padding:9px 18px;border-radius:10px;border:1px solid var(--gold);background:none;color:#fff}
+</style>
+<script>document.documentElement.className='js'</script>
 </head>
 <body>
-  <main class="shell">
-    <header class="topbar">
-      <div class="brand">
-        <div class="logo">AB</div>
-        <div><h1>مركز مشاريع أحمد بوعمود</h1><p>المواقع • التطبيقات • المستودعات</p></div>
-      </div>
-      <div class="top-actions">
-        <button class="icon-btn" id="installBtn" hidden>⬇ <span class="label">تثبيت</span></button>
-        <button class="icon-btn" id="shareAllBtn">↗ <span class="label">مشاركة</span></button>
-        <button class="icon-btn" id="addBtn">＋ <span class="label">إضافة</span></button>
-      </div>
-    </header>
+<header><div class="in"><img src="./assets/ab-icon.png" alt="" width="46" height="46">اجتماعيات مع أحمد بوعمود</div></header>
+<main>
+<div class="hero"><div class="in">
+<h1>في أي مستوى تدرس؟</h1>
+<p>اختر مستواك، تجد دروسه وما تراجع به للامتحان.</p>
+<nav class="tabs" role="tablist" aria-label="المستويات"><a role="tab" id="t-1ac" href="#1ac" aria-controls="1ac" class="l-1ac" aria-label="الأولى إعدادي"><b>1</b><span>إعدادي</span></a><a role="tab" id="t-2ac" href="#2ac" aria-controls="2ac" class="l-2ac" aria-label="الثانية إعدادي"><b>2</b><span>إعدادي</span></a><a role="tab" id="t-3ac" href="#3ac" aria-controls="3ac" class="l-3ac" aria-label="الثالثة إعدادي"><b>3</b><span>إعدادي</span></a><a role="tab" id="t-tc" href="#tc" aria-controls="tc" class="l-tc" aria-label="الجذع المشترك علوم"><b>ج م</b><span>علوم</span></a><a role="tab" id="t-1bac" href="#1bac" aria-controls="1bac" class="l-1bac" aria-label="الأولى باكالوريا علوم"><b>1</b><span>باك</span></a></nav>
+</div></div>
+<section class="lvl l-1ac" id="1ac" role="tabpanel" aria-labelledby="t-1ac">
+<div class="in">
+<a class="go" href="https://durus.ahmedbouamoud.com/#/1ac"><h2>دروس الأولى إعدادي</h2><p>التاريخ والجغرافيا والتربية على المواطنة</p><span class="btn">افتح الدروس</span></a>
 
-    <section class="hero">
-      <div>
-        <div class="eyebrow">● لوحة واحدة لكل أعمالك الرقمية</div>
-        <h2>كل مشروع في مكانه،<br><span>وكل رابط في متناولك.</span></h2>
-        <p>لوحة شخصية تجمع النطاقات والمواقع المنشورة على Netlify ومستودعات GitHub والمشاريع التي ما زالت في طور البناء. ابحث، صنّف، افتح، شارك، أو أضف ملاحظاتك دون أن تضيع بين الروابط.</p>
-        <div class="hero-actions">
-          <a class="btn primary" href="#projectsSection">استعرض المشاريع</a>
-          <button class="btn" id="favoritesBtn">★ المفضلة</button>
-          <button class="btn" id="exportBtn">تصدير البيانات</button>
-          <label class="btn" style="cursor:pointer">استيراد<input id="importInput" type="file" accept=".json" hidden></label>
-        </div>
-      </div>
-      <aside class="hero-card">
-        <div><div class="big" id="totalCount">0</div><div style="color:var(--muted);font-size:12px;margin-top:6px">مشروعاً وموقعاً في لوحة واحدة</div></div>
-        <div class="mini">
-          <div><strong id="liveCount">0</strong><span>منشور</span></div>
-          <div><strong id="repoCount">0</strong><span>مرتبط بـ GitHub</span></div>
-          <div><strong>3</strong><span>نطاقات رئيسية</span></div>
-          <div><strong id="favCount">0</strong><span>في المفضلة</span></div>
-        </div>
-      </aside>
-    </section>
+</div></section>
+<section class="lvl l-2ac" id="2ac" role="tabpanel" aria-labelledby="t-2ac">
+<div class="in">
+<a class="go" href="https://durus.ahmedbouamoud.com/#/2ac"><h2>دروس الثانية إعدادي</h2><p>التاريخ والجغرافيا والتربية على المواطنة</p><span class="btn">افتح الدروس</span></a>
 
-    <section class="section">
-      <div class="section-head"><div><h3>النطاقات الرئيسية</h3><p>الواجهات الكبرى التي تنظّم هويتك الرقمية.</p></div></div>
-      <div class="domains" id="domains"></div>
-    </section>
+</div></section>
+<section class="lvl l-3ac" id="3ac" role="tabpanel" aria-labelledby="t-3ac">
+<div class="in">
+<a class="go" href="https://durus.ahmedbouamoud.com/#/3ac"><h2>دروس الثالثة إعدادي</h2><p>التاريخ والجغرافيا والتربية على المواطنة</p><span class="btn">افتح الدروس</span></a>
+<div class="grps"><div class="grp"><h3>الامتحان المحلي</h3><ul><li><a href="https://durus.ahmedbouamoud.com/mahalli/murajaa-3ac.html"><b>ملف المراجعة</b><span>68 تمرينا وامتحانان نموذجيان، والأجوبة تظهر حين تطلبها</span></a></li><li><a href="https://rihla-mahali.netlify.app/"><b>رحلة المحلي</b><span>22 محطة تفاعلية للأسدس الأول</span></a></li><li><a href="https://durus.ahmedbouamoud.com/#/3ac/mahalli"><b>امتحانات محلية سابقة</b><span>مصنفة، مع روابطها</span></a></li></ul></div><div class="grp"><h3>الامتحان الجهوي</h3><ul><li><a href="https://rihla.hanane.today/"><b>رحلة الجهوي</b><span>محطات وأسئلة وأرشيف الامتحانات الجهوية</span></a></li><li><a href="https://moajam-mostalahat-dhahabi.netlify.app/"><b>معجم المصطلحات</b><span>بطاقات واختبار لحفظ التعاريف</span></a></li><li><a href="https://rihla-jihawi.netlify.app/kanz-sanawat/"><b>كنز السنوات الذهبية</b><span>لعبة لحفظ التواريخ المهمة</span></a></li></ul></div></div>
+</div></section>
+<section class="lvl l-tc" id="tc" role="tabpanel" aria-labelledby="t-tc">
+<div class="in">
+<a class="go" href="https://durus.ahmedbouamoud.com/#/tc"><h2>دروس الجذع المشترك علوم</h2><p>التاريخ والجغرافيا</p><span class="btn">افتح الدروس</span></a>
 
-    <section class="section" id="projectsSection">
-      <div class="section-head">
-        <div><h3>المشاريع والتطبيقات</h3><p id="resultText">جميع المشاريع</p></div>
-        <button class="btn" id="resetBtn">إعادة الضبط</button>
-      </div>
-      <div class="toolbar">
-        <div class="searchbox"><span>⌕</span><input id="searchInput" type="search" placeholder="ابحث باسم المشروع أو المجال أو الرابط..."></div>
-        <select id="sortSelect" aria-label="ترتيب المشاريع">
-          <option value="featured">المميزة أولاً</option>
-          <option value="name">حسب الاسم</option>
-          <option value="status">حسب الحالة</option>
-        </select>
-      </div>
-      <div class="filters" id="filters"></div>
-      <div class="projects" id="projects"></div>
-    </section>
-
-    <footer class="footer">
-      <span>لوحة شخصية للأستاذ أحمد بوعمود — تعمل على الهاتف والكمبيوتر.</span>
-      <span>البيانات المضافة والملاحظات والمفضلة تُحفظ على جهازك.</span>
-    </footer>
-  </main>
-
-  <dialog id="projectDialog">
-    <div class="modal">
-      <div class="modal-head"><h3>إضافة مشروع</h3><button class="icon-btn" data-close>✕</button></div>
-      <form id="projectForm">
-        <div class="form-grid">
-          <label><span>اسم المشروع *</span><input name="name" required></label>
-          <label><span>التصنيف</span><select name="category"><option>تعليم</option><option>ريم</option><option>إدارة مدرسية</option><option>إدارة وأعمال</option><option>أدوات</option><option>صحة وتوعية</option><option>أرشيف وتجارب</option></select></label>
-          <label><span>رابط الموقع</span><input name="site" type="url" placeholder="https://"></label>
-          <label><span>رابط GitHub</span><input name="repo" type="url" placeholder="https://github.com/..."></label>
-          <label><span>الحالة</span><select name="status"><option value="development">قيد التطوير</option><option value="live">منشور</option><option value="prototype">نموذج أولي</option><option value="planning">قيد التخطيط</option><option value="archive">أرشيف</option></select></label>
-          <label><span>النطاق أو المضيف</span><input name="domain" placeholder="Netlify / نطاق خاص"></label>
-          <label class="wide"><span>وصف مختصر</span><textarea name="description"></textarea></label>
-          <label class="wide"><span>وسوم مفصولة بفواصل</span><input name="tags" placeholder="تعليم، ريم، PWA"></label>
-        </div>
-        <div class="modal-actions"><button class="btn primary" type="submit">حفظ المشروع</button><button class="btn" type="button" data-close>إلغاء</button></div>
-      </form>
-    </div>
-  </dialog>
-
-  <div class="toast" id="toast"></div>
-  <script src="./data.js"></script>
-  <script>
-    const state={
-      category:"الكل", query:"", favoritesOnly:false, sort:"featured",
-      custom:JSON.parse(localStorage.getItem("ab_custom_projects")||"[]"),
-      favorites:new Set(JSON.parse(localStorage.getItem("ab_favorites")||"[]"))
-    };
-    const statusText={live:"منشور",development:"قيد التطوير",prototype:"نموذج أولي",planning:"قيد التخطيط",archive:"أرشيف"};
-    const categoryIcon={"تعليم":"📚","ريم":"🌟","إدارة مدرسية":"🏫","إدارة وأعمال":"📊","أدوات":"🧰","صحة وتوعية":"🌿","أرشيف وتجارب":"🗄️"};
-    const all=()=>[...window.PROJECTS,...state.custom];
-
-    function toast(msg){const el=document.getElementById("toast");el.textContent=msg;el.classList.add("show");clearTimeout(window._tt);window._tt=setTimeout(()=>el.classList.remove("show"),2200)}
-    function safeUrl(url){return /^https?:\/\//i.test(url||"")?url:"#"}
-    function esc(v=""){return String(v).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[m]))}
-    function saveFav(){localStorage.setItem("ab_favorites",JSON.stringify([...state.favorites]))}
-
-    function renderDomains(){
-      document.getElementById("domains").innerHTML=window.DOMAINS.map(d=>`
-        <a class="domain-card" href="${safeUrl(d.url)}" target="_blank" rel="noopener">
-          <span class="domain-arrow">↗</span><div class="domain-icon">${esc(d.icon)}</div>
-          <h4>${esc(d.title)}</h4><div class="domain-name">${esc(d.name)}</div><p>${esc(d.description)}</p>
-        </a>`).join("");
-    }
-
-    function renderFilters(){
-      const cats=["الكل",...new Set(all().map(p=>p.category))];
-      document.getElementById("filters").innerHTML=cats.map(c=>`<button class="filter ${state.category===c&&!state.favoritesOnly?"active":""}" data-filter="${esc(c)}">${esc(c)}</button>`).join("");
-      document.querySelectorAll("[data-filter]").forEach(b=>b.onclick=()=>{state.category=b.dataset.filter;state.favoritesOnly=false;render()});
-    }
-
-    function shareProject(p){
-      const url=p.site||p.repo||"";
-      const text=`${p.name}\\n${p.description||""}${url?"\\n"+url:""}`;
-      if(navigator.share) navigator.share({title:p.name,text:p.description||"",url:url||location.href}).catch(()=>{});
-      else navigator.clipboard.writeText(text).then(()=>toast("تم نسخ بيانات المشروع"));
-    }
-
-    function filtered(){
-      let arr=all().filter(p=>{
-        const q=state.query.trim().toLowerCase();
-        const hay=[p.name,p.category,p.description,p.site,p.repo,p.domain,...(p.tags||[])].join(" ").toLowerCase();
-        return (!q||hay.includes(q))&&(state.category==="الكل"||p.category===state.category)&&(!state.favoritesOnly||state.favorites.has(p.id));
-      });
-      if(state.sort==="name") arr.sort((a,b)=>a.name.localeCompare(b.name,"ar"));
-      else if(state.sort==="status") arr.sort((a,b)=>(a.status||"").localeCompare(b.status||""));
-      else arr.sort((a,b)=>(Number(b.featured)-Number(a.featured))||a.name.localeCompare(b.name,"ar"));
-      return arr;
-    }
-
-    function renderProjects(){
-      const arr=filtered(), box=document.getElementById("projects");
-      document.getElementById("resultText").textContent=`${arr.length} من أصل ${all().length} مشروعاً`;
-      if(!arr.length){box.innerHTML='<div class="empty">لا توجد مشاريع مطابقة. جرّب كلمة أخرى أو ألغِ التصفية.</div>';return}
-      box.innerHTML=arr.map(p=>`
-        <article class="project ${p.featured?"featured":""}">
-          <div class="project-top">
-            <div class="project-icon">${categoryIcon[p.category]||"◈"}</div>
-            <div><h4>${esc(p.name)}</h4><div class="meta"><span class="pill ${esc(p.status)}">${statusText[p.status]||esc(p.status)}</span><span class="pill">${esc(p.domain||p.host||"مشروع")}</span></div></div>
-          </div>
-          <p class="description">${esc(p.description||"لا يوجد وصف بعد.")}</p>
-          <div class="tags">${(p.tags||[]).slice(0,4).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
-          <div class="card-actions">
-            <a class="open ${p.site?"":"disabled"}" href="${safeUrl(p.site)}" target="_blank" rel="noopener">فتح الموقع</a>
-            <a class="${p.repo?"":"disabled"}" href="${safeUrl(p.repo)}" target="_blank" rel="noopener">GitHub</a>
-            <button data-share="${esc(p.id)}">مشاركة</button>
-            <button class="fav ${state.favorites.has(p.id)?"on":""}" data-fav="${esc(p.id)}" title="المفضلة">★</button>
-          </div>
-        </article>`).join("");
-      document.querySelectorAll("[data-share]").forEach(b=>b.onclick=()=>shareProject(all().find(p=>p.id===b.dataset.share)));
-      document.querySelectorAll("[data-fav]").forEach(b=>b.onclick=()=>{
-        const id=b.dataset.fav;state.favorites.has(id)?state.favorites.delete(id):state.favorites.add(id);saveFav();render()
-      });
-    }
-
-    function renderStats(){
-      const items=all();
-      document.getElementById("totalCount").textContent=items.length;
-      document.getElementById("liveCount").textContent=items.filter(p=>p.status==="live").length;
-      document.getElementById("repoCount").textContent=items.filter(p=>p.repo).length;
-      document.getElementById("favCount").textContent=state.favorites.size;
-    }
-    function render(){renderStats();renderFilters();renderProjects()}
-    renderDomains();render();
-
-    document.getElementById("searchInput").oninput=e=>{state.query=e.target.value;renderProjects()};
-    document.getElementById("sortSelect").onchange=e=>{state.sort=e.target.value;renderProjects()};
-    document.getElementById("favoritesBtn").onclick=()=>{state.favoritesOnly=!state.favoritesOnly;state.category="الكل";render();toast(state.favoritesOnly?"عرض المفضلة فقط":"عرض جميع المشاريع")};
-    document.getElementById("resetBtn").onclick=()=>{state.category="الكل";state.query="";state.favoritesOnly=false;document.getElementById("searchInput").value="";render()};
-    document.getElementById("addBtn").onclick=()=>document.getElementById("projectDialog").showModal();
-    document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>document.getElementById("projectDialog").close());
-    document.getElementById("projectForm").onsubmit=e=>{
-      e.preventDefault();const fd=new FormData(e.target);
-      const p=Object.fromEntries(fd.entries());p.id="custom-"+Date.now();p.tags=(p.tags||"").split(/[,،]/).map(x=>x.trim()).filter(Boolean);p.host=p.domain||"مضاف يدوياً";
-      state.custom.unshift(p);localStorage.setItem("ab_custom_projects",JSON.stringify(state.custom));e.target.reset();document.getElementById("projectDialog").close();render();toast("تمت إضافة المشروع")
-    };
-    document.getElementById("shareAllBtn").onclick=()=>{
-      const live=all().filter(p=>p.site).map(p=>`• ${p.name}: ${p.site}`).join("\\n");
-      const text=`مشاريع أحمد بوعمود\\n\\n${live}`;
-      if(navigator.share) navigator.share({title:"مشاريع أحمد بوعمود",text,url:location.href}).catch(()=>{});
-      else navigator.clipboard.writeText(text).then(()=>toast("تم نسخ قائمة المواقع"));
-    };
-    document.getElementById("exportBtn").onclick=()=>{
-      const payload={version:1,exportedAt:new Date().toISOString(),customProjects:state.custom,favorites:[...state.favorites]};
-      const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),a=document.createElement("a");
-      a.href=URL.createObjectURL(blob);a.download="ahmed-projects-backup.json";a.click();URL.revokeObjectURL(a.href);toast("تم تصدير النسخة")
-    };
-    document.getElementById("importInput").onchange=async e=>{
-      try{const d=JSON.parse(await e.target.files[0].text());state.custom=Array.isArray(d.customProjects)?d.customProjects:[];state.favorites=new Set(Array.isArray(d.favorites)?d.favorites:[]);localStorage.setItem("ab_custom_projects",JSON.stringify(state.custom));saveFav();render();toast("تم استيراد البيانات")}
-      catch{toast("ملف غير صالح")}
-      e.target.value="";
-    };
-
-    let deferredPrompt;
-    window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;document.getElementById("installBtn").hidden=false});
-    document.getElementById("installBtn").onclick=async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;document.getElementById("installBtn").hidden=true};
-    if("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
-  </script>
+</div></section>
+<section class="lvl l-1bac" id="1bac" role="tabpanel" aria-labelledby="t-1bac">
+<div class="in">
+<a class="go" href="https://durus.ahmedbouamoud.com/#/1bac"><h2>دروس الأولى باكالوريا علوم</h2><p>التاريخ والجغرافيا</p><span class="btn">افتح الدروس</span></a>
+<div class="grps"><div class="grp"><h3>الامتحان الجهوي</h3><ul><li><a href="https://jihawi-1bac-ijtimaiyat.netlify.app/"><b>الامتحانات الجهوية</b><span>مرتبة حسب الدرس والجهة والسنة، مع الأجوبة</span></a></li></ul></div><div class="grp"><h3>للتعمق في الدروس</h3><ul><li><a href="https://aloula.hanane.today/"><b>رحلة الأولى باك</b><span>شرح مطول لدروس التاريخ والجغرافيا</span></a></li></ul></div></div>
+</div></section>
+<section class="sk"><div class="in"><h2>مهارات تحتاجها في كل المستويات</h2><ul><li><a href="https://durus.ahmedbouamoud.com/#/manhajiya"><b>كيف أجيب في الفرض والامتحان؟</b><span>المهارات خطوة خطوة، مع نماذج محلولة</span></a></li><li><a href="https://rihla-jihawi.netlify.app/khat-zamani/"><b>أتقن الخط الزمني</b><span>أتعلم إنجازه وأرسمه بنفسي</span></a></li><li><a href="https://rihla-jihawi.netlify.app/mibyan/"><b>أتقن المبيان</b><span>أختار المبيان المناسب وأرسمه وأقرؤه</span></a></li></ul></div></section>
+<div class="more"><div class="in">
+<a href="https://www.youtube.com/@AhmedBouamoudEdu"><b>قناة اليوتيوب</b>فيديوهات للمراجعة والاستعداد للامتحان</a>
+<a href="https://durus.ahmedbouamoud.com/wali"><b>لأولياء تلاميذ الإعدادي</b>كيف تتابع الدرس مع ابنك أو ابنتك</a>
+</div></div>
+</main>
+<footer><div class="in">ذ. أحمد بوعمود — مؤسسة الحنان الخاصة | <bdi dir="ltr">2026-2027</bdi><br><button id="old" hidden>نسخ بيانات اللوحة القديمة</button></div></footer>
+<script>
+const tabs=[...document.querySelectorAll('.tabs a')],ids=tabs.map(t=>t.hash.slice(1));
+const get=k=>{try{return localStorage.getItem(k)}catch{return null}};
+function show(id,save){
+  if(!ids.includes(id))return;
+  tabs.forEach((t,i)=>{const on=ids[i]===id;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;document.getElementById(ids[i]).classList.toggle('on',on)});
+  if(save){try{localStorage.setItem('level',id)}catch{}history.replaceState(null,'','#'+id)}
+}
+tabs.forEach((t,i)=>{
+  t.onclick=e=>{e.preventDefault();show(ids[i],true)};
+  t.onkeydown=e=>{const d={ArrowLeft:1,ArrowRight:-1}[e.key];if(d){e.preventDefault();const n=(i+d+tabs.length)%tabs.length;show(ids[n],true);tabs[n].focus()}else if(e.key===' '){e.preventDefault();show(ids[i],true)}};
+});
+const fromUrl=()=>ids.includes(location.hash.slice(1))?location.hash.slice(1):null;
+show('3ac');show(get('level'));show(fromUrl());
+if(fromUrl())scrollTo(0,0),addEventListener('load',()=>setTimeout(()=>scrollTo(0,0)));
+addEventListener('hashchange',()=>show(fromUrl()));
+// يظهر الزر فقط في الهاتف الذي حُفظت فيه إضافات على اللوحة القديمة
+const old=get('ab_custom_projects'),fav=get('ab_favorites');
+if((old&&old!=='[]')||(fav&&fav!=='[]')){const b=document.getElementById('old');b.hidden=false;
+  b.onclick=()=>navigator.clipboard.writeText(JSON.stringify({projects:JSON.parse(old||'[]'),favorites:JSON.parse(fav||'[]')})).then(()=>b.textContent='تم النسخ')}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
 </body>
 </html>
