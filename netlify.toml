@@ -1,5 +1,5 @@
 [build]
-  command = "rm -rf dist && mkdir -p dist/assets && cp index.html manifest.json sw.js murajaa-3ac.html dist/ && cp -a assets/. dist/assets/ && cp -a rihlat-aloula-bac dist/rihlat-aloula-bac && rm -f dist/rihlat-aloula-bac/netlify.toml"
+  command = "rm -rf dist && mkdir -p dist/assets && cp index.html manifest.json sw.js murajaa-3ac.html robots.txt sitemap.xml dist/ && cp -a assets/. dist/assets/ && cp -a rihlat-aloula-bac dist/rihlat-aloula-bac && rm -f dist/rihlat-aloula-bac/netlify.toml"
   publish = "dist"
 
 # رحلة الأولى باك — على النطاق الفرعي aloula.hanane.today (يخدم محتوى مجلد rihlat-aloula-bac من جذره)
